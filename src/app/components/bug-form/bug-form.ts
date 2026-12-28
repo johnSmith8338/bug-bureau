@@ -12,7 +12,7 @@ const emptyBug = () => ({
   priority: 'medium',
   hours: 1,
   blocker: false,
-})
+});
 
 @Component({
   selector: 'app-bug-form',
@@ -30,7 +30,7 @@ const emptyBug = () => ({
 export class BugForm {
   protected readonly model = signal(emptyBug());
 
-  protected readonly bugForm = form(this.model, path => {
+  protected readonly bugForm = form(this.model, (path) => {
     required(path.title, { message: 'У бага должно быть имя' });
     maxLength(path.title, 60, { message: 'Это название, а не мемуары' });
     required(path.description, {
@@ -38,7 +38,7 @@ export class BugForm {
       when: ({ valueOf }) => valueOf(path.blocker),
     });
     min(path.hours, 1, { message: 'Меньше часа? Оптимист' });
-  })
+  });
 
   protected save(event: Event) {
     event.preventDefault();
