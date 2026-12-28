@@ -1,0 +1,38 @@
+<form (submit)="save($event)" novalidate>
+    <mat-form-field>
+        <mat-label>Название</mat-label>
+        <input matInput [formField]="bugForm.title" />
+        @for (error of bugForm.title().errors(); track error.kind) {
+            <mat-error>{{error.message}}</mat-error>
+        }
+    </mat-form-field>
+
+    <mat-form-field>
+        <mat-label>Описание</mat-label>
+        <textarea matInput [formField]="bugForm.description"></textarea>
+        @for (error of bugForm.description().errors(); track error.kind) {
+            <mat-error>{{error.message}}</mat-error>
+        }
+    </mat-form-field>
+
+    <mat-form-field>
+        <mat-label>Приоритет</mat-label>
+        <mat-select [formField]="bugForm.priority">
+            <mat-option value="low">подождет</mat-option>
+            <mat-option value="medium">неприятно</mat-option>
+            <mat-option value="high">подгорает</mat-option>
+        </mat-select>
+    </mat-form-field>
+
+    <mat-form-field>
+        <mat-label>Время</mat-label>
+        <input matInput type="number" [formField]="bugForm.hours" />
+        @for (error of bugForm.hours().errors(); track error.kind) {
+            <mat-error>{{error.message}}</mat-error>
+        }
+    </mat-form-field>
+
+    <mat-checkbox [formField]="bugForm.blocker">Блокер</mat-checkbox>
+
+    <button matButton="filled" type="submit">Создать</button>
+</form>
