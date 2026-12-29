@@ -1,0 +1,7 @@
+<ul>
+    @for (stat of statusStats(); track stat.status) {
+        <li><small>{{stat.label}}:</small> {{stat.count}}</li>
+    }
+</ul>
+<p><small>Общие количество часов:</small> {{store.totalHours()}}</p>
+<p><small>Общие количество блокеров:</small> {{store.totalBlockers()}}</p>

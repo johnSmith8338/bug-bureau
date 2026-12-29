@@ -1,1 +1,25 @@
 <app-bug-form />
+
+<div ngTabs>
+    <div ngTabList [(selectedTab)]="tab">
+        <button type="button" ngTab value="table">Таблица</button>
+        <button type="button" ngTab value="board">Доска</button>
+        <button type="button" ngTab value="statistics">Статистика</button>
+    </div>
+
+    <div ngTabPanel value="table">
+        <ng-template ngTabContent>
+            <app-bug-table />
+        </ng-template>
+    </div>
+    <div ngTabPanel value="board">
+        <ng-template ngTabContent>
+            <app-bug-board />
+        </ng-template>
+    </div>
+    <div ngTabPanel value="statistics">
+        <ng-template ngTabContent>
+            <app-bug-statistics />
+        </ng-template>
+    </div>
+</div>

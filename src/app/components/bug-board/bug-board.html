@@ -1,0 +1,13 @@
+<div class="board" cdkDropListGroup>
+    @for (column of columns; track column.status) {
+        <section class="column" cdkDropList
+            [cdkDropListData]="column.status"
+            (cdkDropListDropped)="drop($event)"
+        >
+            <h3>{{column.title}} ({{store.byStatus()[column.status].length}})</h3>
+            @for (bug of store.byStatus()[column.status]; track bug.id) {
+                <div class="card" [class.blocker]="bug.blocker" cdkDrag [cdkDragData]="bug.id">{{bug.title}}</div>
+            }
+        </section>
+    }
+</div>

@@ -1,0 +1,12 @@
+[ngTab] {
+    padding: 8px 16px;
+    border: none;
+    border-bottom: 3px solid transparent;
+    background: none;
+    cursor: pointer;
+}
+
+[ngTab][aria-selected='true'] {
+    border-bottom-color: rebeccapurple;
+    font-weight: bold;
+}

@@ -1,0 +1,44 @@
+@if (store.bugs().length) {
+    <table mat-table [dataSource]="store.bugs()">
+        <ng-container matColumnDef="title">
+            <th mat-header-cell *matHeaderCellDef>Баг</th>
+            <td mat-cell *matCellDef="let bug">{{bug.title}}</td>
+        </ng-container>
+    
+        <ng-container matColumnDef="priority">
+            <th mat-header-cell *matHeaderCellDef>Приоритет</th>
+            <td mat-cell *matCellDef="let bug">{{priorityLabels(bug.priority)}}</td>
+        </ng-container>
+    
+        <ng-container matColumnDef="hours">
+            <th mat-header-cell *matHeaderCellDef>Часы</th>
+            <td mat-cell *matCellDef="let bug">{{bug.hours}}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="status">
+            <th mat-header-cell *matHeaderCellDef>Статус</th>
+            <td mat-cell *matCellDef="let bug">{{statusLabels(bug.status)}}</td>
+        </ng-container>
+    
+        <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef></th>
+            <td mat-cell *matCellDef="let bug">
+                <button matButton type="button" (click)="store.remove(bug.id)">Удалить</button>
+            </td>
+        </ng-container>
+    
+        <tr mat-header-row *matHeaderRowDef="columns"></tr>
+        <tr mat-row *matRowDef="let row; columns: columns"></tr>
+    </table>
+    
+    <div class="total-hours">
+        <p>
+            <small>Общее количество часов:&nbsp;</small>
+            <span>{{store.totalHours()}}</span>
+        </p>
+    </div>
+}@else {
+    <div class="empty-table">
+        <p>Повезло тебе сегодня, уйдешь домой пораньше</p>
+    </div>
+}
